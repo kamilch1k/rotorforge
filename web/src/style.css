@@ -1,0 +1,315 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #f4fbf8;
+  background: #101314;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --panel: rgba(13, 18, 18, 0.78);
+  --panel-strong: rgba(11, 15, 15, 0.9);
+  --stroke: rgba(208, 235, 226, 0.18);
+  --text-soft: #a8beb7;
+  --green: #55e2b6;
+  --amber: #ffc857;
+  --coral: #ff745f;
+  --cyan: #8ad9ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(22, 28, 26, 0.6), rgba(9, 12, 12, 0.95)),
+    #101314;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.topbar {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 620px;
+  margin: 0;
+  color: #f9fffc;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+}
+
+.scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 460px;
+  pointer-events: auto;
+}
+
+.scenario-tabs button,
+.timeline-controls button {
+  min-height: 38px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  color: #f4fbf8;
+  background: rgba(15, 20, 20, 0.78);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.scenario-tabs button {
+  padding: 8px 12px;
+}
+
+.scenario-tabs button:hover,
+.timeline-controls button:hover {
+  border-color: rgba(85, 226, 182, 0.55);
+  background: rgba(28, 43, 39, 0.9);
+}
+
+.scenario-tabs button.active {
+  color: #071110;
+  border-color: transparent;
+  background: var(--green);
+}
+
+.readout {
+  position: absolute;
+  left: 18px;
+  bottom: 176px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(128px, 1fr));
+  gap: 8px;
+  width: 328px;
+  padding: 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+}
+
+.metric {
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.metric span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-soft);
+  font-size: 0.76rem;
+}
+
+.metric strong {
+  display: block;
+  color: #ffffff;
+  font-size: 1.12rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.metric.accent strong {
+  color: var(--amber);
+}
+
+.timeline {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  min-height: 132px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+}
+
+#graph {
+  width: 100%;
+  height: 92px;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.timeline-controls {
+  display: grid;
+  grid-template-columns: 78px minmax(120px, 1fr) 126px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  pointer-events: auto;
+}
+
+.timeline-controls button {
+  padding: 7px 12px;
+}
+
+.timeline-controls output {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+.event-log {
+  position: absolute;
+  top: 94px;
+  right: 18px;
+  width: 310px;
+  padding: 12px 14px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  backdrop-filter: blur(16px);
+}
+
+.event-log span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--cyan);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.event-log ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: #f7fffb;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.event-log li {
+  padding-left: 2px;
+  cursor: pointer;
+}
+
+.event-log li::marker {
+  color: var(--amber);
+}
+
+.event-log li:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    max-width: 86vw;
+    font-size: 1.55rem;
+  }
+
+  .scenario-tabs {
+    justify-content: flex-start;
+  }
+
+  .event-log {
+    display: none;
+  }
+
+  .readout {
+    left: 12px;
+    right: 12px;
+    bottom: 162px;
+    width: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .timeline {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    min-height: 56px;
+    padding: 8px 9px;
+  }
+
+  .metric strong {
+    font-size: 0.98rem;
+  }
+
+  .timeline-controls {
+    grid-template-columns: 74px minmax(90px, 1fr);
+  }
+
+  .timeline-controls output {
+    display: none;
+  }
+}

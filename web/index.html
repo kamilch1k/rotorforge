@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RotorForge Flight Replay</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <main class="hud" aria-label="RotorForge flight telemetry">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">RotorForge</p>
+            <h1 id="scenario-title">Loading simulation</h1>
+          </div>
+          <div class="scenario-tabs" id="scenario-tabs" aria-label="Scenarios"></div>
+        </section>
+
+        <section class="readout" aria-label="Live flight readout">
+          <div class="metric">
+            <span>Time</span>
+            <strong id="metric-time">0.0s</strong>
+          </div>
+          <div class="metric">
+            <span>Speed</span>
+            <strong id="metric-speed">0.00 m/s</strong>
+          </div>
+          <div class="metric">
+            <span>Altitude</span>
+            <strong id="metric-altitude">0.00 m</strong>
+          </div>
+          <div class="metric">
+            <span>Tilt</span>
+            <strong id="metric-tilt">0.0 deg</strong>
+          </div>
+          <div class="metric">
+            <span>Battery</span>
+            <strong id="metric-battery">0.0 Wh</strong>
+          </div>
+          <div class="metric accent">
+            <span>Error</span>
+            <strong id="metric-error">0.00 m</strong>
+          </div>
+        </section>
+
+        <section class="timeline" aria-label="Timeline">
+          <canvas id="graph" width="640" height="140"></canvas>
+          <div class="timeline-controls">
+            <button id="play-toggle" type="button" aria-label="Toggle playback">Pause</button>
+            <input id="time-slider" type="range" min="0" max="1000" value="0" aria-label="Simulation time" />
+            <output id="scenario-status">Stable replay</output>
+          </div>
+        </section>
+
+        <aside class="event-log" aria-label="Scenario events">
+          <span>Flight events</span>
+          <ol id="event-list"></ol>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
