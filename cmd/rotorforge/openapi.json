@@ -1,0 +1,41 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RotorForge API",
+    "version": "0.1.0",
+    "description": "6-DOF quadcopter physics simulator with PID control, wind, battery sag, motor lag, and failure scenarios."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "responses": {
+          "200": { "description": "service is healthy" }
+        }
+      }
+    },
+    "/api/scenarios": {
+      "get": {
+        "responses": {
+          "200": { "description": "available built-in scenarios" }
+        }
+      }
+    },
+    "/api/simulate/{name}": {
+      "get": {
+        "summary": "Run a built-in scenario",
+        "responses": {
+          "200": { "description": "simulation report" }
+        }
+      }
+    },
+    "/api/simulate": {
+      "post": {
+        "summary": "Run a custom scenario",
+        "responses": {
+          "200": { "description": "simulation report" }
+        }
+      }
+    }
+  }
+}
+
